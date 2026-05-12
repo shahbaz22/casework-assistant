@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./venv/bin/python -m pytest*)",
+      "Bash(./venv/bin/uvicorn*)",
+      "Bash(./venv/bin/pip install*)",
+      "Bash(curl -s http://localhost*)",
+      "Bash(find . *)",
+      "Bash(grep *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)",
+      "Bash(pip install*)"
+    ]
+  },
+  "hooks": {
+    "preCommit": [
+      {
+        "command": "./venv/bin/python -m pytest tests/ -q",
+        "description": "Run deterministic core tests before every commit"
+      }
+    ],
+    "postEdit": [
+      {
+        "matcher": "backend/**/*.py",
+        "command": "./venv/bin/python -c \"import ast, sys; [ast.parse(open(f).read()) for f in sys.argv[1:]]\"",
+        "description": "Syntax-check edited Python files"
+      }
+    ]
+  }
+}
