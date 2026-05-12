@@ -71,7 +71,6 @@ Chat (optional, requires ANTHROPIC_AUTH_TOKEN):
 - Frontend innerHTML usage must not render unsanitised user input (case data is trusted internal data)
 
 ## What NOT to do
-- Do not call a real LLM API from agent files — they read from mocks/
 - Do not modify files in data/ at runtime
 - Do not auto-approve or auto-send any draft
 - Do not add business logic inside agent files — classification, flags, joins belong in core/
